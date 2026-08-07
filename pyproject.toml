@@ -25,6 +25,8 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
+    "torch",
+    "torchvision",
     "timm>=1.0.17",
     "numpy>=1.26,<2",
     "tqdm",
@@ -33,6 +35,19 @@ dependencies = [
     "iopath>=0.1.10",
     "typing_extensions",
     "huggingface_hub",
+    "setuptools<81",
+    "wheel>=0.47.0",
+    "flash-attn>=2.8.3.post1",
+    "matplotlib",
+    "opencv-python",
+    "pycocotools",
+    "psutil",
+    "pandas",
+    "numba",
+    "scikit-image",
+    "scikit-learn",
+    "einops",
+    "scipy",
 ]
 
 [project.optional-dependencies]
@@ -45,10 +60,6 @@ dev = [
     "usort==1.0.2",
     "gitpython==3.1.31",
     "yt-dlp",
-    "pandas",
-    "opencv-python",
-    "pycocotools",
-    "numba",
     "python-rapidjson",
 ]
 notebooks = [
@@ -58,25 +69,27 @@ notebooks = [
     "ipywidgets",
     "ipycanvas",
     "ipympl",
-    "pycocotools",
     "decord",
-    "opencv-python",
-    "einops",
-    "scikit-image",
-    "scikit-learn",
 ]
 train = [
     "hydra-core",
     "submitit",
     "tensorboard",
     "zstandard",
-    "scipy",
     "torchmetrics",
     "fvcore",
     "fairscale",
-    "scikit-image",
-    "scikit-learn",
+
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "astral-cu128"
+url = "https://wheels.astral.sh/simple/cu128/"
 
 [project.urls]
 "Homepage" = "https://github.com/facebookresearch/sam3"
@@ -133,3 +146,12 @@ testpaths = ["tests"]
 python_files = "test_*.py"
 python_classes = "Test*"
 python_functions = "test_*"
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+flash-attn = { index = "astral-cu128" }
