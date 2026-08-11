@@ -1049,7 +1049,7 @@ class Sam3VideoInferenceWithInstanceInteractivity(Sam3VideoInference):
                     obj_id_to_mask = inference_state["cached_frame_outputs"].get(
                         frame_idx, {}
                     )
-                    # post processing - remove suppressed obj_ids
+                    # post-processing - remove suppressed obj_ids
                     obj_id_to_score = tracker_metadata["obj_id_to_score"]
                     suppressed_obj_ids = tracker_metadata["rank0_metadata"][
                         "suppressed_obj_ids"

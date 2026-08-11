@@ -151,3 +151,7 @@ Thumbs.db
 # BPE vocabulary files
 *.bpe
 *.vocab
+**.txt.gz
+
+# videos
+*.mp4

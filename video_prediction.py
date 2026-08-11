@@ -137,9 +137,9 @@ def main():
         (width, height)
     )
     plt.close("all")
-    for frame_idx, frame in enumerate(tqdm(outputs_per_frame)):
+    for fr_idx, frame in enumerate(tqdm(outputs_per_frame)):
         render_frame = visualize_formatted_frame_output(
-            frame_idx,
+            fr_idx,
             video_frames_for_vis,
             outputs_list=[outputs_per_frame],
             titles=[f"SAM3 Dense: {prompt_text_str}"],

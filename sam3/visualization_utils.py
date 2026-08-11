@@ -214,6 +214,7 @@ def visualize_formatted_frame_output(
     figsize=(12, 8),
     title_suffix="",
     prompt_info=None,
+    render=True,
 ):
     """Visualize up to three sets of segmentation masks on a video frame.
 
@@ -249,7 +250,7 @@ def visualize_formatted_frame_output(
         "length of `titles` should match that of `outputs_list` if not None."
     )
 
-    _, axes = plt.subplots(1, num_outputs, figsize=figsize)
+    fig, axes = plt.subplots(1, num_outputs, figsize=figsize)
     if num_outputs == 1:
         axes = [axes]  # Make it iterable
 
@@ -384,7 +385,13 @@ def visualize_formatted_frame_output(
         ax.axis("off")
 
     plt.tight_layout()
-    plt.show()
+    fig = plt.gcf()
+    fig.canvas.draw()
+    frame = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()
+    if render:
+        plt.show()
+    plt.close(fig)
+    return frame[:, :, ::-1] # convert RGB order
 
 
 def render_masklet_frame(img, outputs, frame_idx=None, alpha=0.5):

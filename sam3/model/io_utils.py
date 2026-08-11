@@ -42,6 +42,9 @@ def load_resource_as_video_frames(
     Alternatively, if input is a list of PIL images, convert its format
     """
     if isinstance(resource_path, list):
+        # unknown why resource path gets double wrapped in list.
+        if len(resource_path) == 1 and isinstance(resource_path[0], list):
+            resource_path = resource_path[0]
         # pyrefly: ignore [bad-assignment]
         img_mean = torch.tensor(img_mean, dtype=torch.float16)[:, None, None]
         # pyrefly: ignore [bad-assignment]
